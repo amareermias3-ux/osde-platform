@@ -1,0 +1,21 @@
+services:
+  opa:
+    image: openpolicyagent/opa:latest-rootless
+    ports:
+      - "8181:8181"
+    command:
+      - "run"
+      - "--server"
+      - "--addr=0.0.0.0:8181"
+      - "/policies/agent_guardrail.rego"
+    volumes:
+      - ./02-ai-control-plane/policy:/policies:ro
+
+  ledger-api:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        COPY 03-settlement-ledger/ledger.py /app/ledger.py
+        CMD ["python", "-c", "import ledger; print('OSDE Ledger module loaded')"]

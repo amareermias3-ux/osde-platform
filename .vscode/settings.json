@@ -1,0 +1,14 @@
+{
+  "python.analysis.extraPaths": [
+    "02-ai-control-plane",
+    "03-settlement-ledger"
+  ],
+  "python.testing.unittestEnabled": true,
+  "python.testing.unittestArgs": [
+    "-v",
+    "-s",
+    "tests",
+    "-p",
+    "test_*.py"
+  ]
+}
